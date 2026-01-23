@@ -1,11 +1,16 @@
 import { auth } from "@/firebase";
 import type { LoginFormValues, RegisterFormValues } from "@/schemas/auth";
+import { InferenceClient } from "@huggingface/inference";
 import { FirebaseError } from "firebase/app";
 import {
 	createUserWithEmailAndPassword,
 	signInWithEmailAndPassword,
 } from "firebase/auth";
 
+type ClassificationResponse = {
+	label: string;
+	score: number;
+};
 export const registerUser = async (data: RegisterFormValues) => {
 	try {
 		const userCredential = await createUserWithEmailAndPassword(
@@ -76,3 +81,26 @@ export const loginUser = async (data: LoginFormValues) => {
 	}
 	return { success: false, error: "Unknown error occurred" };
 };
+export class HuggingFaceService {
+	private apiKey: string;
+	private client: InferenceClient;
+	constructor(apiKey: string) {
+		if (!apiKey) {
+			throw new Error("Hugging Face API key is required");
+		}
+		this.apiKey = apiKey;
+		this.client = new InferenceClient(this.apiKey);
+	}
+	async classifyText(
+		model: string,
+		inputs: string,
+	): Promise<ClassificationResponse> {
+		try {
+			const response = await this.client.textClassification({ inputs, model });
+			return response[0];
+		} catch (error) {
+			console.error("Error classifying text:", error);
+			throw error;
+		}
+	}
+}
