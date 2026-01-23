@@ -1,9 +1,6 @@
-import { ScrollView, Text, View } from "react-native";
-import { Avatar, Card, TouchableRipple, useTheme } from "react-native-paper";
+import { Image, Pressable, ScrollView, Text, View } from "react-native";
 
 export default function ExploreRoute() {
-	const theme = useTheme();
-
 	const trendingPlaylists = [
 		{
 			name: "Indie Essentials",
@@ -47,77 +44,82 @@ export default function ExploreRoute() {
 
 	return (
 		<ScrollView
-			style={{ flex: 1, backgroundColor: theme.colors.background }}
+			className="flex-1 bg-background"
 			contentContainerStyle={{ padding: 16, gap: 32 }}
+			showsVerticalScrollIndicator={false}
 		>
-			<View style={{ gap: 12 }}>
-				<Text style={{ fontWeight: "bold" }}>Trending Now</Text>
+			<View className="gap-3">
+				<Text className="text-text text-lg font-semibold tracking-widest">
+					TRENDING NOW
+				</Text>
 
 				<ScrollView horizontal showsHorizontalScrollIndicator={false}>
-					<View style={{ flexDirection: "row", gap: 16 }}>
+					<View className="flex-row gap-4">
 						{trendingPlaylists.map((pl) => (
-							<TouchableRipple
+							<Pressable
 								key={pl.name}
-								rippleColor={theme.colors.primaryContainer}
-								onPress={() => console.log("open playlist", pl.name)}
-								style={{ borderRadius: 16 }}
+								className="w-40 rounded-xl border border-primary/30 bg-primary/5 overflow-hidden"
+								style={{
+									shadowColor: "#C2410C",
+									shadowOpacity: 0.3,
+									shadowRadius: 8,
+									shadowOffset: { width: 0, height: 0 },
+									elevation: 4,
+								}}
 							>
-								<Card mode="elevated" style={{ width: 160, borderRadius: 16 }}>
-									<Card.Cover
-										source={{ uri: pl.cover }}
-										style={{ height: 160 }}
-									/>
-									<Card.Content style={{ paddingVertical: 12 }}>
-										<Text style={{ fontWeight: "600" }}>{pl.name}</Text>
-									</Card.Content>
-								</Card>
-							</TouchableRipple>
+								<Image source={{ uri: pl.cover }} className="w-full h-40" />
+								<View className="p-3">
+									<Text className="text-text font-medium">{pl.name}</Text>
+								</View>
+							</Pressable>
 						))}
 					</View>
 				</ScrollView>
 			</View>
-
-			{/* Top Artists */}
-			<View style={{ gap: 12 }}>
-				<Text style={{ fontWeight: "bold" }}>Top Artists</Text>
+			<View className="gap-3">
+				<Text className="text-text text-lg font-semibold tracking-widest">
+					TOP ARTISTS
+				</Text>
 
 				<ScrollView horizontal showsHorizontalScrollIndicator={false}>
-					<View style={{ flexDirection: "row", gap: 20 }}>
+					<View className="flex-row gap-5">
 						{topArtists.map((artist) => (
-							<TouchableRipple
-								key={artist.name}
-								onPress={() => console.log("open artist", artist.name)}
-								rippleColor={theme.colors.primaryContainer}
-								style={{ alignItems: "center" }}
-							>
-								<View style={{ alignItems: "center", width: 80 }}>
-									<Avatar.Image size={72} source={{ uri: artist.photo }} />
-									<Text style={{ marginTop: 6, textAlign: "center" }}>
-										{artist.name}
-									</Text>
-								</View>
-							</TouchableRipple>
+							<Pressable key={artist.name} className="items-center w-20">
+								<Image
+									source={{ uri: artist.photo }}
+									className="w-18 h-18 rounded-full border border-primary/40"
+								/>
+								<Text className="text-text text-xs mt-2 text-center">
+									{artist.name}
+								</Text>
+							</Pressable>
 						))}
 					</View>
 				</ScrollView>
 			</View>
+			<View className="gap-3">
+				<Text className="text-text text-lg font-semibold tracking-widest">
+					SUGGESTED FOR YOU
+				</Text>
 
-			<View style={{ gap: 12 }}>
-				<Text style={{ fontWeight: "bold" }}>Suggested For You</Text>
-
-				<View style={{ gap: 16 }}>
+				<View className="gap-4">
 					{suggestedForYou.map((item) => (
-						<TouchableRipple
+						<Pressable
 							key={item.title}
-							rippleColor={theme.colors.primaryContainer}
+							className="rounded-xl border border-primary/30 bg-primary/5 overflow-hidden"
+							style={{
+								shadowColor: "#C2410C",
+								shadowOpacity: 0.25,
+								shadowRadius: 8,
+								shadowOffset: { width: 0, height: 0 },
+								elevation: 3,
+							}}
 						>
-							<Card mode="elevated" style={{ borderRadius: 16 }}>
-								<Card.Cover source={{ uri: item.cover }} />
-								<Card.Content style={{ paddingVertical: 12 }}>
-									<Text style={{ fontWeight: "600" }}>{item.title}</Text>
-								</Card.Content>
-							</Card>
-						</TouchableRipple>
+							<Image source={{ uri: item.cover }} className="w-full h-40" />
+							<View className="p-4">
+								<Text className="text-text font-medium">{item.title}</Text>
+							</View>
+						</Pressable>
 					))}
 				</View>
 			</View>

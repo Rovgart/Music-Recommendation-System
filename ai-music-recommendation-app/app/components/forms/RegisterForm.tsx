@@ -51,7 +51,6 @@ export default function RegisterForm() {
 						<>
 							<TextInput
 								className="bg-text border border-secondary/40 text-text placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent"
-								secureTextEntry
 								mode="outlined"
 								value={field.value}
 								onChangeText={field.onChange}

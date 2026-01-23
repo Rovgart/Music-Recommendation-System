@@ -1,42 +1,51 @@
+import { useModalStore } from "@/store/modalStore";
+import { useMoodStore } from "@/store/moodStore";
 import { Controller, useForm } from "react-hook-form";
-import { View } from "react-native";
-import { Button, TextInput, useTheme } from "react-native-paper";
-
+import { Text, View } from "react-native";
+import { TextInput } from "react-native-paper";
+import Badge from "../badge";
+import Button from "../buttons/button";
 export default function GenerateForm() {
 	const { control } = useForm();
-	const theme = useTheme();
-
+	const { openModal } = useModalStore();
+	const { setStep, selectedMood } = useMoodStore();
+	const handleOpenGenreModal = () => {
+		openModal("mood-modal");
+		setStep("select-category");
+	};
 	return (
-		<View
-			style={{
-				width: "100%",
-				alignItems: "center",
-				gap: 8,
-			}}
-		>
+		<View className="flex flex-1 gap-4 p-6">
 			<Controller
 				control={control}
 				name="prompt"
 				defaultValue=""
 				render={({ field: { onChange, value } }) => (
 					<TextInput
-						mode="outlined"
+						className="focus:ring-1 "
 						value={value}
 						onChangeText={onChange}
-						style={{ width: 240 }}
 					/>
 				)}
 			/>
-
-			<Button
-				mode="contained"
-				style={{
-					backgroundColor: theme.colors.backdrop,
-					width: 240,
-				}}
-			>
-				Generate
-			</Button>
+			<View className="flex flex-row flex-wrap gap-2 justify-center">
+				<Badge variant="success">Feeling good</Badge>
+				<Badge variant="danger">I had a bad day</Badge>
+				<Badge variant="accent">Give me some music</Badge>
+				<Badge variant="primary">Lets roll out the dancefloor</Badge>
+			</View>
+			<View className="flex flex-row justify-center gap-4 mt-6">
+				<Button title="Generate" variant="accent" onPress={() => {}} />
+				<Button
+					title="Select genre"
+					variant="primary"
+					onPress={handleOpenGenreModal}
+				/>
+			</View>
+			{selectedMood && (
+				<View className="flex justify-center items-center">
+					<Text className="text-text">Selected mood: {selectedMood}</Text>
+				</View>
+			)}
 		</View>
 	);
 }

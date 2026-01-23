@@ -1,5 +1,7 @@
 import ExploreRoute from "@/app/routes/Explore";
 import Home from "@/app/routes/Home";
+import Playlists from "@/app/routes/Playlists";
+import Settings from "@/app/routes/Settings";
 import * as React from "react";
 import { BottomNavigation } from "react-native-paper";
 
@@ -26,7 +28,7 @@ const BottomNav = () => {
 			unfocusedIcon: "bell-outline",
 		},
 		{
-			key: "Settings",
+			key: "settings",
 			title: "Settings",
 			focusedIcon: "cog",
 			unfocusedIcon: "cog-outline",
@@ -36,13 +38,19 @@ const BottomNav = () => {
 	const renderScene = BottomNavigation.SceneMap({
 		home: Home,
 		albums: ExploreRoute,
+		playlists: Playlists,
+		settings: Settings,
 	});
 
 	return (
 		<BottomNavigation
+			barStyle={{ backgroundColor: "#0F0E0C" }}
 			navigationState={{ index, routes }}
 			onIndexChange={setCurrentRoute}
 			renderScene={renderScene}
+			inactiveColor={"#C2410C"}
+			activeColor={"#CA8A04"}
+			activeIndicatorStyle={{ backgroundColor: "#92400E" }}
 		/>
 	);
 };

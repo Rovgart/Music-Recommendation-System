@@ -1,0 +1,88 @@
+{
+  "moods": [
+    {
+      "id": "energetic",
+      "label": "Energetyczne",
+      "items": [
+        "High Voltage",
+        "Overdrive",
+        "Full Gain",
+        "Amp on 11",
+        "Power Chords",
+        "Electric Rush",
+        "Neon Nights"
+      ]
+    },
+    {
+      "id": "calm",
+      "label": "Spokojne",
+      "items": [
+        "After Midnight",
+        "Warm Tubes",
+        "Late Session",
+        "Velvet Silence",
+        "Dim Lights",
+        "Analog Dreams"
+      ]
+    },
+    {
+      "id": "nostalgic",
+      "label": "Nostalgiczne",
+      "items": [
+        "Old Vinyl",
+        "Dusty Records",
+        "Coffee & Crackle",
+        "Worn Tapes",
+        "Faded Polaroids",
+        "Memory Lane"
+      ]
+    },
+    {
+      "id": "focus",
+      "label": "Skupienie",
+      "items": [
+        "Studio Focus",
+        "Tape Loop",
+        "Quiet Mix",
+        "Clean Signal",
+        "Mono Mode",
+        "Headphones On"
+      ]
+    },
+    {
+      "id": "dark",
+      "label": "Mroczne",
+      "items": [
+        "Dark Room",
+        "Low Frequency",
+        "Static Noise",
+        "Broken Speakers",
+        "Cold Reverb",
+        "Blackout"
+      ]
+    },
+    {
+      "id": "groove",
+      "label": "Groove",
+      "items": [
+        "Late Groove",
+        "Funky Knobs",
+        "Bassline Mood",
+        "Pocket Rhythm",
+        "Lo-Fi Bounce",
+        "Swing Session"
+      ]
+    },
+    {
+      "id": "positive",
+      "label": "Pozytywne",
+      "items": [
+        "Morning Static",
+        "Soft Sunrise",
+        "Open Windows",
+        "Fresh Press",
+        "Light Feedback"
+      ]
+    }
+  ]
+}
