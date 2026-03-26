@@ -1,3 +1,4 @@
+import type { RecommendedSong } from "@/types";
 import { create } from "zustand";
 
 type MoodState = {
@@ -8,8 +9,13 @@ type MoodState = {
 	setSelectedMood: (id: string | null) => void;
 	setMoodCategory: (id: string | null) => void;
 	resetMood: () => void;
+	generatedPlaylists: RecommendedSong[];
+	setGeneratedPlaylists: (playlists: RecommendedSong[]) => void;
 };
 export const useMoodStore = create<MoodState>((set) => ({
+	generatedPlaylists: [],
+	setGeneratedPlaylists: (playlists) =>
+		set(() => ({ generatedPlaylists: playlists })),
 	step: "select-category",
 	setStep: (step) => set(() => ({ step })),
 	selectedMood: null,

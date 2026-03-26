@@ -1,5 +1,5 @@
 # Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
-
+.DS_Store
 node_modules/
 
 .expo/
@@ -24,8 +24,13 @@ yarn-error.*
 .DS_Store
 *.pem
 
+.env
 .env*.local
 
 *.tsbuildinfo
-.env
 app-example
+serviceAccountKey.json
+GoogleService-Info.plist
+serviceAccountKey.json
+google-services.json
+TODO.todo

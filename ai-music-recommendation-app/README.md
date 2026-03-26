@@ -1,50 +1,76 @@
-# Welcome to your Expo app 👋
+# 🎵 Mood-Based Music Recommendation App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+### **Engineering Thesis Project**
+A high-performance, cross-platform mobile application built with **React Native** and **Expo**. The core engine utilizes **AI-driven Vector Search** to provide personalized music recommendations based on semantic analysis of user emotional input.
 
-## Get started
+---
 
-1. Install dependencies
+## 🚀 Key Features
 
-   ```bash
-   npm install
-   ```
+* **Mood-to-Music Mapping:** Users can describe their current emotional state to discover matching tracks.
+* **Semantic Vector Search:** Integrates **Firebase Vector Search** and **Google Cloud Functions** to perform high-accuracy similarity matching between user input and music metadata.
+* **Vector Embeddings:** Uses advanced embedding models to translate text-based moods into mathematical vectors for real-time discovery.
+* **Cross-Platform Architecture:** Single TypeScript codebase running seamlessly on **iOS** and **Android**.
+* **Scalable Backend:** Serverless architecture ensuring low latency and high availability.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🛠 Tech Stack
 
-In the output, you'll find options to open the app in a
+* **Frontend:** React Native (Expo), TypeScript, Expo Router.
+* **Backend:** Firebase (Firestore, Cloud Functions).
+* **AI/ML:** Vector Search Extension, Embeddings API.
+* **State Management:** React Hooks & Zustand.
+* **Styling:** NativeWind / Tailwind CSS.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🏗 Architecture Decision: Firebase JS SDK
 
-## Get a fresh project
+To ensure maximum stability and seamless cross-platform compatibility, this project utilizes the **Firebase JS SDK**. This approach was chosen as a strategic architectural decision to:
+1.  Maintain a **unified codebase** across iOS and Android.
+2.  Avoid native build overhead and potential library conflicts (e.g., CocoaPods issues).
+3.  Ensure consistent performance for real-time vector search queries without native dependency constraints.
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
-```
+## ⚙️ Setup & Installation
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+1.  **Clone the repository:**
+    ```bash
+    git clone [https://github.com/Daniel/ai-music-recommendation-app.git](https://github.com/Daniel/ai-music-recommendation-app.git)
+    cd ai-music-recommendation-app
+    ```
 
-## Learn more
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
 
-To learn more about developing your project with Expo, look at the following resources:
+3.  **Configure Firebase:**
+    * Create a Firebase project in the [Firebase Console](https://console.firebase.google.com/).
+    * Enable **Firestore** and the **Vector Search** extension.
+    * Create a `.env` file in the root directory based on `.env.example`.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+4.  **Native Prebuild (Optional):**
+    ```bash
+    npx expo prebuild
+    ```
 
-## Join the community
+5.  **Start the app:**
+    ```bash
+    npx expo start
+    ```
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🔒 Security & Best Practices
+
+* **Environment Variables:** All API keys and Firebase configurations are managed via environment variables.
+* **Provider Agnostic:** The recommendation engine is designed to be provider-agnostic, allowing for future integrations with Spotify, SoundCloud, or YouTube Music APIs.
+
+---
+
+### **Author**
+**Daniel** – *Computer Science Engineer (B.Eng.)*
+Specializing in Internet and Mobile Technologies | Full-stack Developer.

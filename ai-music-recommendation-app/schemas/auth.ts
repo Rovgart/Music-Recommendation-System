@@ -27,13 +27,10 @@ export const changePasswordSchema = z
 		path: ["new_password"],
 	});
 
-export const changeEmailSchema = z
-	.object({
-		email: z.string().email(),
-		new_email: z.string().email(),
-	})
-	.refine((data) => data.email !== data.new_email, {
-		message: "Emails are the same",
-	});
+export const updateProfileSchema = z.object({
+	displayName: z.string().optional(),
+	photoUrl: z.string().optional(),
+});
 export type RegisterFormValues = z.infer<typeof registerSchema>;
 export type LoginFormValues = z.infer<typeof loginSchema>;
+export type UpdateProfileValues = z.infer<typeof updateProfileSchema>;

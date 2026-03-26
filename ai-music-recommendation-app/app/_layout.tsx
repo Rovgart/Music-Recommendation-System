@@ -1,9 +1,12 @@
+import ModalManager from "@/components/modal/ModalManager";
+import "@/global.css";
 import { useAuthStore } from "@/store/authStore";
-import { darkTheme, lightTheme } from "@/theme";
+import { ThemeProvider, useAppTheme } from "@/store/ThemeContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
-import { Text, useColorScheme, View } from "react-native";
+import { ActivityIndicator, Text, View } from "react-native"; // Ważne: import z react-native
 import { PaperProvider } from "react-native-paper";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import Toast, {
@@ -11,130 +14,132 @@ import Toast, {
 	ErrorToast,
 	type ToastConfig,
 } from "react-native-toast-message";
-import "../global.css";
+
 const queryClient = new QueryClient();
 
-export const toastConfig: ToastConfig = {
-	success: (props) => (
-		<BaseToast
-			{...props}
-			style={{
-				backgroundColor: "#1A1714",
-				borderLeftColor: "#CA8A04",
-				borderLeftWidth: 4,
-				borderRadius: 12,
-			}}
-			contentContainerStyle={{
-				paddingHorizontal: 16,
-				paddingVertical: 10,
-			}}
-			text1Style={{
-				color: "#F5F5F4",
-				fontSize: 14,
-				fontWeight: "600",
-				letterSpacing: 0.5,
-			}}
-			text2Style={{
-				color: "#78716C",
-				fontSize: 12,
-			}}
-		/>
-	),
+const ToastWrapper = () => {
+	const { theme } = useAppTheme();
 
-	error: (props) => (
-		<ErrorToast
-			{...props}
-			style={{
-				backgroundColor: "#1A1714",
-				borderLeftColor: "#C2410C",
-				borderLeftWidth: 4,
-				borderRadius: 12,
-			}}
-			contentContainerStyle={{
-				paddingHorizontal: 16,
-				paddingVertical: 10,
-			}}
-			text1Style={{
-				color: "#F5F5F4",
-				fontSize: 14,
-				fontWeight: "600",
-			}}
-			text2Style={{
-				color: "#A8A29E",
-				fontSize: 12,
-			}}
-		/>
-	),
-
-	info: (props) => (
-		<View
-			style={{
-				backgroundColor: "#1A1714",
-				paddingHorizontal: 16,
-				paddingVertical: 12,
-				borderRadius: 12,
-				borderLeftWidth: 4,
-				borderLeftColor: "#92400E",
-				shadowColor: "#92400E",
-				shadowOpacity: 0.4,
-				shadowRadius: 10,
-				shadowOffset: { width: 0, height: 0 },
-				elevation: 6,
-				minWidth: 300,
-				maxWidth: "90%",
-			}}
-		>
-			{props.text1 ? (
-				<Text
-					style={{
-						color: "#F5F5F4",
-						fontWeight: "600",
-						fontSize: 14,
-					}}
-				>
+	const dynamicToastConfig: ToastConfig = {
+		success: (props) => (
+			<BaseToast
+				{...props}
+				style={{
+					backgroundColor: theme.card,
+					borderLeftColor: "#1DB954", // Standardowy zielony dla sukcesu
+					borderLeftWidth: 4,
+					borderRadius: 12,
+				}}
+				text1Style={{ color: theme.text, fontSize: 14, fontWeight: "600" }}
+				text2Style={{ color: theme.text, opacity: 0.6, fontSize: 12 }}
+			/>
+		),
+		error: (props) => (
+			<ErrorToast
+				{...props}
+				style={{
+					backgroundColor: theme.card,
+					borderLeftColor: "#EF4444",
+					borderLeftWidth: 4,
+					borderRadius: 12,
+				}}
+				text1Style={{ color: theme.text, fontSize: 14, fontWeight: "600" }}
+				text2Style={{ color: theme.text, opacity: 0.6, fontSize: 12 }}
+			/>
+		),
+		info: (props) => (
+			<View
+				style={{
+					backgroundColor: theme.card,
+					padding: 16,
+					borderRadius: 12,
+					borderLeftWidth: 4,
+					borderLeftColor: theme.primary, // Tutaj używamy koloru motywu!
+					minWidth: "90%",
+				}}
+			>
+				<Text style={{ color: theme.text, fontWeight: "600" }}>
 					{props.text1}
 				</Text>
-			) : null}
-			{props.text2 ? (
-				<Text
-					style={{
-						color: "#78716C",
-						fontSize: 12,
-						marginTop: 2,
-					}}
-				>
-					{props.text2}
-				</Text>
-			) : null}
-		</View>
-	),
+				{props.text2 && (
+					<Text style={{ color: theme.text, opacity: 0.6, fontSize: 12 }}>
+						{props.text2}
+					</Text>
+				)}
+			</View>
+		),
+	};
+
+	return <Toast config={dynamicToastConfig} />;
 };
-export default function RootLayout() {
-	const initAuthListener = useAuthStore((s) => s.initAuthListener);
+const AppContent = () => {
+	const theme = useAppTheme().theme;
+	const { isAuthenticated, initAuthListener, isInitialized } = useAuthStore();
+	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	useEffect(() => {
 		const unsubscribe = initAuthListener();
-		return unsubscribe;
-	}, [initAuthListener]);
-	const scheme = useColorScheme();
+
+		// if (Platform.OS === "ios") {
+		// 	RNStatusBar.setBarStyle(
+		// 		isDarkBackground ? "light-content" : "dark-content",
+		// 		true,
+		// 	);
+		// }
+
+		return () => {
+			if (typeof unsubscribe === "function") {
+				unsubscribe();
+			}
+		};
+	}, []);
+	// useEffect(() => {
+	// 	if (wasAuthenticated.current && !isAuthenticated) {
+	// 		queryClient.clear();
+	// 	}
+	// 	wasAuthenticated.current = isAuthenticated;
+	// }, [isAuthenticated]);
+	if (!isInitialized) {
+		return <ActivityIndicator />;
+	}
+	// useEffect(() => {
+	// 	if (!isInitialized) return; // Czekamy aż Firebase się określi
+
+	// 	const inAuthGroup = segments[0] === "(protected)";
+
+	// 	if (!isAuthenticated && !inAuthGroup) {
+	// 		router.replace("/auth/login");
+	// 	} else if (isAuthenticated && inAuthGroup) {
+	// 		router.replace("/(protected)");
+	// 	}
+	// }, [isAuthenticated, isInitialized, segments]);
+	return (
+		<PaperProvider>
+			<SafeAreaProvider>
+				<StatusBar
+					style={theme?.background === "#ffffff" ? "dark" : "light"}
+					animated={true}
+					translucent
+				/>
+				<Stack screenOptions={{ headerShown: true }}>
+					<Stack.Protected guard={!isAuthenticated}>
+						<Stack.Screen name="auth/login"></Stack.Screen>
+					</Stack.Protected>
+					<Stack.Protected guard={isAuthenticated}>
+						<Stack.Screen name="(protected)/index"></Stack.Screen>
+					</Stack.Protected>
+				</Stack>
+				<ModalManager />
+				<ToastWrapper />
+			</SafeAreaProvider>
+		</PaperProvider>
+	);
+};
+export default function RootLayout() {
 	return (
 		<QueryClientProvider client={queryClient}>
-			<PaperProvider theme={scheme === "dark" ? darkTheme : lightTheme}>
-				<SafeAreaProvider>
-					<Stack
-						screenOptions={{
-							headerStyle: {
-								backgroundColor: "#f4511e",
-							},
-							headerShown: false,
-							headerTintColor: "#fff",
-							headerTitleStyle: {
-								fontWeight: "bold",
-							},
-						}}
-					></Stack>
-					<Toast config={toastConfig} />
-				</SafeAreaProvider>
-			</PaperProvider>
+			<ThemeProvider>
+				<AppContent />
+			</ThemeProvider>
 		</QueryClientProvider>
 	);
 }

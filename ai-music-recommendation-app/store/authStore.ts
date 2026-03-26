@@ -1,22 +1,44 @@
-import { auth } from "@/firebase";
-import { onAuthStateChanged, type User } from "firebase/auth";
+import {
+	type FirebaseAuthTypes,
+	getAuth,
+	onAuthStateChanged,
+	signOut,
+} from "@react-native-firebase/auth";
 import { create } from "zustand";
 
 type AuthState = {
-	user: User | null;
+	user: FirebaseAuthTypes.User | null;
 	loading: boolean;
-	initAuthListener: () => void;
+	isInitialized: boolean;
+	isAuthenticated: boolean;
+	initAuthListener: () => () => void;
+	logout: () => void;
+	setAuth: (user: FirebaseAuthTypes.User) => void;
 };
 export const useAuthStore = create<AuthState>((set) => ({
 	user: null,
-	loading: true,
+	isInitialized: false,
+	isAuthenticated: false,
+	loading: false,
 	initAuthListener: () => {
-		const unsubscribe = onAuthStateChanged(auth, (user) => {
+		set({ isInitialized: false });
+		return onAuthStateChanged(getAuth(), (user) => {
 			set({
 				user,
-				loading: false,
+				isAuthenticated: !!user,
+				isInitialized: true,
 			});
 		});
-		return unsubscribe;
 	},
+
+	logout: async () => {
+		await signOut(getAuth());
+	},
+	setAuth: (user: FirebaseAuthTypes.User) =>
+		set({
+			user,
+			isAuthenticated: !!user,
+			isInitialized: true,
+			loading: false,
+		}),
 }));
